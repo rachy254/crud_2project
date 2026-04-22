@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student - SMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1e3a5f 0%, #2d5a87 100%);
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-header {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px 10px 0 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="p-3 text-center border-bottom border-secondary">
+                    <h4 class="text-white mb-0">
+                        <i class="bi bi-mortarboard-fill"></i> SMS
+                    </h4>
+                    <small class="text-white-50">Student Management</small>
+                </div>
+                <nav class="mt-3">
+                    <a href="/students">
+                        <i class="bi bi-people me-2"></i> Students
+                    </a>
+                    <a href="/student/add">
+                        <i class="bi bi-person-plus me-2"></i> Add Student
+                    </a>
+                </nav>
+                <!-- User Info & Logout -->
+                <div class="mt-auto p-3 border-top border-secondary">
+                    <div class="text-center text-white mb-3">
+                        <i class="bi bi-person-circle" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">{{ user.username }}</p>
+                        <small class="text-white-50">Logged in</small>
+                    </div>
+                    <a href="/logout" class="btn btn-outline-light w-100">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-pencil-square"></i> Edit Student</h2>
+                    <a href="/students" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to Students
+                    </a>
+                </div>
+
+                <div class="form-container">
+                    <div class="card">
+                        <div class="form-header">
+                            <h4 class="mb-0"><i class="bi bi-pencil"></i> Update Student Information</h4>
+                            <p class="mb-0 mt-2">Modify the student's details below</p>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST">
+                                {% csrf_token %}
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                            <input type="text" class="form-control" name="name" value="{{ student.name }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email Address</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                            <input type="email" class="form-control" name="email" value="{{ student.email }}" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Phone Number</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                            <input type="text" class="form-control" name="phone" value="{{ student.phone }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Date of Birth</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                                            <input type="date" class="form-control" name="date_of_birth" value="{{ student.date_of_birth }}" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Address</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-house"></i></span>
+                                        <textarea class="form-control" name="address" rows="2" required>{{ student.address }}</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Gender</label>
+                                        <select class="form-select" name="gender" required>
+                                            <option value="Male" {% if student.gender == 'Male' %}selected{% endif %}>Male</option>
+                                            <option value="Female" {% if student.gender == 'Female' %}selected{% endif %}>Female</option>
+                                            <option value="Other" {% if student.gender == 'Other' %}selected{% endif %}>Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Course</label>
+                                        <select class="form-select" name="course" required>
+                                            <option value="Computer Science" {% if student.course == 'Computer Science' %}selected{% endif %}>Computer Science</option>
+                                            <option value="Business Administration" {% if student.course == 'Business Administration' %}selected{% endif %}>Business Administration</option>
+                                            <option value="Engineering" {% if student.course == 'Engineering' %}selected{% endif %}>Engineering</option>
+                                            <option value="Medicine" {% if student.course == 'Medicine' %}selected{% endif %}>Medicine</option>
+                                            <option value="Law" {% if student.course == 'Law' %}selected{% endif %}>Law</option>
+                                            <option value="Arts" {% if student.course == 'Arts' %}selected{% endif %}>Arts</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Year</label>
+                                        <select class="form-select" name="year" required>
+                                            <option value="1" {% if student.year == 1 %}selected{% endif %}>1st Year</option>
+                                            <option value="2" {% if student.year == 2 %}selected{% endif %}>2nd Year</option>
+                                            <option value="3" {% if student.year == 3 %}selected{% endif %}>3rd Year</option>
+                                            <option value="4" {% if student.year == 4 %}selected{% endif %}>4th Year</option>
+                                            <option value="5" {% if student.year == 5 %}selected{% endif %}>5th Year</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Enrollment Date</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-calendar-check"></i></span>
+                                        <input type="date" class="form-control" name="enrollment_date" value="{{ student.enrollment_date }}" required>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2 mt-4">
+                                    <button type="submit" class="btn btn-warning btn-lg">
+                                        <i class="bi bi-check-circle"></i> Update Student
+                                    </button>
+                                    <a href="/students" class="btn btn-outline-secondary">
+                                        <i class="bi bi-x-circle"></i> Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

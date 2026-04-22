@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1e3a5f 0%, #2d5a87 100%);
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(255,255,255,0.1);
+        }
+        .student-card {
+            transition: transform 0.2s;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .student-card:hover {
+            transform: translateY(-3px);
+        }
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="p-3 text-center border-bottom border-secondary">
+                    <h4 class="text-white mb-0">
+                        <i class="bi bi-mortarboard-fill"></i> SMS
+                    </h4>
+                    <small class="text-white-50">Student Management</small>
+                </div>
+                <nav class="mt-3">
+                    <a href="/students" class="active">
+                        <i class="bi bi-people me-2"></i> Students
+                    </a>
+                    <a href="/student/add">
+                        <i class="bi bi-person-plus me-2"></i> Add Student
+                    </a>
+                </nav>
+                <!-- User Info & Logout -->
+                <div class="mt-auto p-3 border-top border-secondary">
+                    <div class="text-center text-white mb-3">
+                        <i class="bi bi-person-circle" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">{{ user.username }}</p>
+                        <small class="text-white-50">Logged in</small>
+                    </div>
+                    <a href="/logout" class="btn btn-outline-light w-100">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-people-fill"></i> Student Management System</h2>
+                    <a href="/student/add" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Add New Student
+                    </a>
+                </div>
+
+                <!-- Search & Filter -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" placeholder="Search students...">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select">
+                                    <option>All Courses</option>
+                                    <option>Computer Science</option>
+                                    <option>Business</option>
+                                    <option>Engineering</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select">
+                                    <option>All Years</option>
+                                    <option>1st Year</option>
+                                    <option>2nd Year</option>
+                                    <option>3rd Year</option>
+                                    <option>4th Year</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-secondary w-100">
+                                    <i class="bi bi-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Table -->
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-list-ul"></i> All Students</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th><i class="bi bi-hash"></i> ID</th>
+                                        <th><i class="bi bi-person"></i> Name</th>
+                                        <th><i class="bi bi-envelope"></i> Email</th>
+                                        <th><i class="bi bi-telephone"></i> Phone</th>
+                                        <th><i class="bi bi-book"></i> Course</th>
+                                        <th><i class="bi bi-calendar"></i> Year</th>
+                                        <th><i class="bi bi-gear"></i> Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for student in students %}
+                                    <tr>
+                                        <td>{{ student.id }}</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar me-2">{{ student.name|make_list|first|upper }}</div>
+                                                <div>
+                                                    <strong>{{ student.name }}</strong>
+                                                    <br><small class="text-muted">{{ student.gender }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{ student.email }}</td>
+                                        <td>{{ student.phone }}</td>
+                                        <td><span class="badge bg-info">{{ student.course }}</span></td>
+                                        <td>{{ student.year }}{{ student.year|add:"st" }}</td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <a href="/student/{{ student.id }}" class="btn btn-sm btn-info text-white" title="View">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a href="/student/edit/{{ student.id }}" class="btn btn-sm btn-warning" title="Edit">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a href="/student/delete/{{ student.id }}" class="btn btn-sm btn-danger" title="Delete" onclick="return confirm('Are you sure you want to delete this student?')">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4">
+                                            <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                                            <h5 class="mt-2">No students found</h5>
+                                            <p class="text-muted">Add your first student to get started!</p>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#">Previous</a>
+                        </li>
+                        <li class="page-item active">
+                            <a class="page-link" href="#">1</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">2</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">3</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
